@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A simple student management system">
+    <title>{% block title %}Students{% endblock %} | Student Management</title>
+    <link rel="stylesheet" href="{% static 'students/css/styles.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-wrap">
+            <a class="brand" href="{% url 'student_list' %}">
+                <span class="brand-mark">S</span>
+                <span>Campus<span class="brand-light">Desk</span></span>
+            </a>
+            <nav aria-label="Main navigation">
+                <a class="nav-link" href="{% url 'student_list' %}">Students</a>
+                <a class="button button-small" href="{% url 'student_create' %}">Add student <span aria-hidden="true">+</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-wrap">
+        {% if messages %}
+            <div class="messages" role="status">
+                {% for message in messages %}
+                    <div class="message message-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>CampusDesk <span class="footer-dot">/</span> Student Management</span>
+            <span>Simple records. Organized campus.</span>
+        </div>
+    </footer>
+</body>
+</html>

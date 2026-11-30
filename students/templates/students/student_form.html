@@ -1,0 +1,36 @@
+{% extends "students/base.html" %}
+
+{% block title %}{% if object %}Edit student{% else %}Add student{% endif %}{% endblock %}
+
+{% block content %}
+    <div class="narrow-wrap">
+        <a class="back-link" href="{% url 'student_list' %}"><span aria-hidden="true">&larr;</span> Back to students</a>
+        <section class="form-panel">
+            <div class="form-heading">
+                <p class="eyebrow">{% if object %}EDIT RECORD{% else %}NEW RECORD{% endif %}</p>
+                <h1>{% if object %}Update student{% else %}Add a student{% endif %}</h1>
+                <p class="subtitle">Enter the student details below.</p>
+            </div>
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="form-errors">{{ form.non_field_errors }}</div>
+                {% endif %}
+                {% for field in form %}
+                    <div class="form-field{% if field.errors %} has-error{% endif %}">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="field-error">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <div class="form-actions">
+                    <a class="button button-quiet" href="{% url 'student_list' %}">Cancel</a>
+                    <button class="button" type="submit">{% if object %}Save changes{% else %}Create student{% endif %}</button>
+                </div>
+            </form>
+        </section>
+    </div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "students/base.html" %}
+
+{% block title %}Delete student{% endblock %}
+
+{% block content %}
+    <div class="narrow-wrap">
+        <a class="back-link" href="{% url 'student_list' %}"><span aria-hidden="true">&larr;</span> Back to students</a>
+        <section class="form-panel delete-panel">
+            <div class="delete-icon" aria-hidden="true">!</div>
+            <p class="eyebrow">DELETE RECORD</p>
+            <h1>Delete this student?</h1>
+            <p class="subtitle">You are about to permanently delete <strong>{{ student.name }}</strong> and their student record. This action cannot be undone.</p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-actions">
+                    <a class="button button-quiet" href="{% url 'student_list' %}">Keep student</a>
+                    <button class="button button-danger" type="submit">Delete student</button>
+                </div>
+            </form>
+        </section>
+    </div>
+{% endblock %}
